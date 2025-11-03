@@ -391,7 +391,7 @@ class FEC:
 
     def get_tts_tth_all(self, links: list[int] = None) -> None:
         if links is None:
-            links = 31
+            links = [i for i in range(0,31,1)]
         for link in links:
             self.ttok(f'wmsk 0xffffffff;car {link};tts 2;tth 2')
 
@@ -471,6 +471,101 @@ class FEC:
             if write:
                 print(f'DONE {time_now.strftime("%Y-%m-%d_%H-%M-%S")}')
 
+    def get_ffw_mass(self, links: list[int] = None) -> None:
+        if links is None:
+            links = 31
+        data = dict()
+        # msk = 0xFFFFFFFF
+        # for link in links:
+        #     msk = msk ^ (1 << link)
+        msk=0x00000000
+        # print(f'{bin(msk)=}')
+        # self.ttok(f'wmsk {hex(msk)}')
+        #
+        #
+        # for link in links:
+        #     self.ttok(f'cff')
+        #     response = self.getff(link=link)
+        #     b = response
+        #     print(len(b))
+        #     # for link in links:
+        #     start = 1
+        #     stop = start + 778
+        #     data[f'{link}'] = b[start:stop]
+        #
+        # fullpath = Path('C:\\Users\\galki\\PycharmProjects\\fec_control\\src\\data\\tests')
+        # for key, val in data.items():
+        #     with open(Path(fullpath,f'{key}-each'), 'w') as f:
+        #             f.write((b' '.join(b'0x' + word for word in val) + b'\n').decode())
+        # with open(Path(fullpath, f'each'), 'w') as f:
+        #     for key, val in data.items():
+        #         f.write((b' '.join(b'0x' + word for word in val) + b'\n').decode())
+
+
+
+        data1 = dict()
+        # command = ';'.join([f'car {link};rddall;getdd 0;getdd 1' for link in links])
+        # print(command)
+        self.ttok('cffall')
+        # self.get_tts_tth_all()
+
+        self.ttok('car 64')
+        # self.ttok('tth 1')  # что-то разблокирует!!!
+        # self.ttok(f'car 64;
+        # self.ttok('cffall')
+        self.ttok('hard')
+        self.ttok('rffa')
+        for link in links:
+            self.ttok(f'car {link}')
+            self.ttok('rddall')
+            response= self.ttok('getdd 0;getdd 1')
+            b = response.split(b',')
+            print(f'{link=}<+>{b=}')
+            start = 1
+            stop = start + 778
+            data1[f'{link}'] = b[start:stop]
+
+        # for link in links:
+        #     start = 1 if link == 0 else 800 * link +1
+        #     stop = start + 778
+        #     data1[f'{link}'] = b[start:stop]
+
+        # for k, v in data.items():
+            # print(f'{k=} <+> {len(v)=} <+> {v}')
+
+        fullpath = Path('C:\\Users\\galki\\PycharmProjects\\fec_control\\src\\data\\tests')
+        for key, val in data1.items():
+            with open(Path(fullpath,f'{key}-brod'), 'w') as f:
+                    f.write((b' '.join(b'0x' + word for word in val) + b'\n').decode())
+        with open(Path(fullpath, f'brod'), 'w') as f:
+            for key, val in data1.items():
+                f.write((b' '.join(b'0x' + word for word in val) + b'\n').decode())
+        #??????????????????????????????????????????????????????????????????????????????????????????????????????????
+        # data2 = dict()
+        # self.ttok('cffall')
+        #
+        # self.ttok('car 64;tth 1')  # что-то разблокирует!!!
+        # self.ttok(f'car 64;cffall;hard')
+        # self.ttok('rffa')
+        #
+        # for link in links:
+        #     response= self.ttok(f'car {link};rddall;getdd 0;getdd 1')
+        #     b = response.split(b',')
+        #     # print(len(b))
+        #     start = 1
+        #     stop = start + 778
+        #     data2[f'{link}'] = b[start:stop]
+        # # for k, v in data.items():
+        #     # print(f'{k=} <+> {len(v)=} <+> {v}')
+        # fullpath = Path('C:\\Users\\galki\\PycharmProjects\\fec_control\\src\\data\\tests')
+        # for key, val in data2.items():
+        #     with open(Path(fullpath, f'{key}-brod_single'), 'w') as f:
+        #         f.write((b' '.join(b'0x' + word for word in val) + b'\n').decode())
+        #
+        # with open(Path(fullpath, f'brod_single'), 'w') as f:
+        #     for key, val in data2.items():
+        #         f.write((b' '.join(b'0x' + word for word in val) + b'\n').decode())
+
 
 if __name__ == "__main__":
     # import openpixel
@@ -487,16 +582,19 @@ if __name__ == "__main__":
 
     try:
         np.set_printoptions(linewidth=1000, threshold=np.inf)
-        link = 4
-        links = [3,4,5]
+        # link = 4
+        # links = [0, 1, 2, 3, 4, 5]
+        links = [i for i in range(13,17,1)]
         # f.ttok(f'wmsk 0xffffffff')
-        narrow.get_trstat_all(links=links)
+        # narrow.get_trstat_all(links=links)
         # narrow.power_on(link)
 
-        narrow.ini_all(links=links)
-        narrow.adcd_all(links=links, n=1, part='N')
-        # narrow.get_tts_tth(link=link)
-        # narrow.adcd(link=link, n=3)
+        # narrow.ini_all(links=links)
+        # narrow.adcd_all(links=links, n=1, part='N')
+
+        narrow.get_ffw_mass(links=links)
+        # narrow.get_tts_tth_all(links=links)
+        # narrow.adcd(link=links, n=3)
         # a = narrow.getff(link=link)
         # print(a)
         # plldict = narrow.scan_card_pll(link=link)
@@ -505,9 +603,9 @@ if __name__ == "__main__":
 
         # acdc_all_writable()
 
-        # wide.get_trstat_all()
-        # wide.ini_all() # TODO need integrator of 3
-        # wide.get_tts_tth_all()
+        # wide.get_trstat_all(links=links)
+        # wide.ini_all(links=links) # TODO need integrator of 3
+        # wide.get_tts_tth_all(links=links)
         # for link in range(23,37,1):
         # wide.get_trstat(link)
         # wide.ini(link=link)
