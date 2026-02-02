@@ -13,6 +13,8 @@ from matplotlib.pyplot import subplots
 from app.config import RUNS_DIR, DATA_DIR
 from app.logic.data_structure.factory import NWaveForm
 
+import numpy as np
+
 matplotlib.use("QtAgg")
 
 
@@ -81,8 +83,15 @@ class WaveFormWindow(QMainWindow):
 
             self.waveform_canvas.figure.axes[row].set_xlabel('time, sample (x100ns)')
             self.waveform_canvas.figure.axes[row].set_ylabel('ADC channel')
-            self.waveform_canvas.figure.axes[row].set_title(f'CH-{row} WaveForm')
+            self.waveform_canvas.figure.axes[row].set_title(f'CH-{row}', y=1.1)
             self.waveform_canvas.figure.axes[row].set_ylim(0, a.max_value[row] * 1.2)
+            self.waveform_canvas.figure.axes[row].text(
+                0.98, 0.98,
+                f"Mean: {a.mean[row]:.2f}",
+                ha='right', va='bottom',
+                transform=self.waveform_canvas.figure.axes[row].transAxes,
+                fontsize=8
+            )
 
         self.waveform_canvas.draw()
 
@@ -102,8 +111,9 @@ class RMSWindow(QMainWindow):
         self.setCentralWidget(widget)
 
     def update_plot(self, filename, firmware, event: int = -1):
-        self.rms_canvas.figure.suptitle(f'RMS from {filename}')
         a = NWaveForm(data=filename,firmware=firmware, event=event)
+        self.rms_canvas.figure.suptitle(f'RMS from {filename}')
+
 
         for row in range(64):
             self.rms_canvas.figure.axes[0].cla()
@@ -111,13 +121,21 @@ class RMSWindow(QMainWindow):
             self.rms_canvas.figure.axes[0].set_xlabel('Channel number')
             self.rms_canvas.figure.axes[0].set_ylabel('RMS channel')
             self.rms_canvas.figure.axes[0].plot(a.rms, 'o', )
+            self.rms_canvas.figure.axes[0].text(
+                0.99, 1.0,
+                f"Channel mean: {np.mean(a.rms):.3f}, RMS: {np.std(a.rms):.3f}",
+                ha='right', va='bottom',
+                transform=self.rms_canvas.figure.axes[0].transAxes,
+                fontsize=8
+            )
+
         self.rms_canvas.draw()
 
 
 if __name__ == '__main__':
     app = QtWidgets.QApplication(sys.argv)
-    # w = WaveFormWindow()
-    w = RMSWindow()
-    w.update_plot(filename=Path(DATA_DIR, 'runs_old_to_11_09_24/454/0pF/raw/4-454.txt'), firmware='0x63040400')
+    w = WaveFormWindow()
+    # w = RMSWindow()
+    w.update_plot(filename=Path(DATA_DIR, 'runs/1181/0pF/raw/1-1181.txt'), firmware='0x24040800')
     w.show()
     app.exec()
