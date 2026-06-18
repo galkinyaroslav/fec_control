@@ -22,7 +22,8 @@ from app.logic.workers import Worker
 
 FW_DATA_LENGTH = {'0x24040800': 778,
                   '0x23040600': 768,
-                  '0x23040400': 768}
+                  '0x23040400': 768,
+                  '0x26051300': 778}
 
 
 class MainWindow(QMainWindow, Ui_MainWindow):
@@ -587,6 +588,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             if self.fe_card is not None:
                 self.fe_card.tln.write('!\r\n'.encode('utf-8'))
                 self.fe_card.tln.close()
+            if self.gen is not None:
                 self.gen.close()
 
             self.waveform_window.close()

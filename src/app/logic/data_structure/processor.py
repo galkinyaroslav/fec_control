@@ -160,6 +160,7 @@ class FirmwareProcessor0x24040800(BaseDataProcessor):
             return False
         try:
             condition = self._links_data[:, :, 1] == 31
+            # print(f'{condition=}')
         except IndexError:
             return False
         except TypeError:

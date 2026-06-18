@@ -42,6 +42,7 @@ class NWaveForm:
 DataProcessorFactory.register_processor("0x24040800", FirmwareProcessor0x24040800)
 DataProcessorFactory.register_processor("0x23040400", FirmwareProcessor0x23040400)
 DataProcessorFactory.register_processor("0x23040600", FirmwareProcessor0x23040400)
+DataProcessorFactory.register_processor("0x26051300", FirmwareProcessor0x24040800)
 
 if __name__ == "__main__":
     from app.config import DATA_DIR, RUNS_DIR

@@ -159,7 +159,7 @@ class FEC:
             print('')
         elif powst == b'0x40000000':
             self.ttok(f'wxv 0x904 0x1 {link}')
-            time.sleep(1)
+            time.sleep(2)
             self.ttok(f'wxv 0x904 0x3 {link}')
             # ttok(f'wxv 0x904 0x3 {link}')
             color_print(f'===> New SAMPAS power status = {powst.decode()}', background='g')
@@ -170,7 +170,8 @@ class FEC:
 
     def check_reg_13_77(self, link: int):
         flag = True
-        while flag:
+        times = 3
+        while flag and times:
             response = self.ttok(f'wsa 13 30 {link};'
                                  f'wsa 77 30 {link};'
                                  f'rsa 13 {link};'
@@ -178,14 +179,17 @@ class FEC:
             data = response.replace(b' ,', b'').split(b' ')  # data=[b'0x4000001e', b'0x4000001e']
             if int(data[0], 16) & 0xff == 30 and int(data[1], 16) & 0xff == 30:
                 flag = False
+            times -= 1
         return True
 
     def ini(self, link=1, fini=''):
         self.ttok(f'wmsk 0xffffffff;car {link}')
         if fini == '':
             flag = True
-            while flag:
+            times = 3
+            while flag and times:
                 self.power_on(link=link)
+                # time.sleep(5)
                 self.check_reg_13_77(link=link)
                 self.ttok(
                     # f'wsa 13 30 {link};'
@@ -209,6 +213,7 @@ class FEC:
                     f'cff;')
                 if 0.0 in self.adcd(link=link, n=1):
                     flag = True
+                    times -= 1
                 else:
                     flag = False
 
@@ -586,10 +591,10 @@ if __name__ == "__main__":
         # links = [0, 1, 2, 3, 4, 5]
         links = [i for i in range(13,17,1)]
         # f.ttok(f'wmsk 0xffffffff')
-        # narrow.get_trstat_all(links=links)
+        narrow.get_trstat_all(links=links)
         # narrow.power_on(link)
 
-        # narrow.ini_all(links=links)
+        narrow.ini_all(links=links)
         # narrow.adcd_all(links=links, n=1, part='N')
 
         narrow.get_ffw_mass(links=links)

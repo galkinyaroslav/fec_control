@@ -54,9 +54,9 @@ class ConnectionForm(QDialog, Ui_Dialog):
         self.buttonBox.accepted.connect(self.accept_dialog)
         self.buttonBox.rejected.connect(self.reject_dialog)
         self.rcu_ip_lineEdit.editingFinished.connect(self.validate_ip)
-        self.rcu_ip_lineEdit.textChanged.connect(self.validate_ip)
+        # self.rcu_ip_lineEdit.textChanged.connect(self.validate_ip)
         self.rcu_port_lineEdit.editingFinished.connect(self.validate_port)
-        self.rcu_port_lineEdit.textChanged.connect(self.validate_port)
+        # self.rcu_port_lineEdit.textChanged.connect(self.validate_port)
 
         self.rcu_ip_file = Path(DATA_DIR, RCU_IP_FILE)
 
@@ -90,15 +90,16 @@ class ConnectionForm(QDialog, Ui_Dialog):
     @Slot()
     def gen_connect(self):
         """Connection to GEN logic"""
-        # Здесь можно добавить реальную логику подключения
-        self.gen = AFG3152C()
+        name = self.gen_name_lineEdit.text()
+        print(f'{name=}')
+        self.gen = AFG3152C(name=name)
         if self.gen is not None:
             self.gen.rst()
             time.sleep(1)
             self.gen.set_initial_parameters()
             self.gen_message_received_label.setText('AFG3152C has been connected')
         else:
-            self.gen_message_received_label.setText('AFG3152C has NOT been connected')
+            self.gen_message_received_label.setText('Gen is None')
         self.update_ok_button_state()
     @Slot()
     def rcu_connect(self):
@@ -133,7 +134,8 @@ class ConnectionForm(QDialog, Ui_Dialog):
 
     def update_ok_button_state(self):
         """OK button activation when both devices are connected"""
-        if self.fec and self.gen:
+        # if self.fec and self.gen:
+        if self.fec:
             self.buttonBox.button(QDialogButtonBox.Ok).setEnabled(True)
 
     @Slot()

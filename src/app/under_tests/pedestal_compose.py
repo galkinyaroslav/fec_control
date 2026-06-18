@@ -8,17 +8,30 @@ from app.logic.data_structure.factory import NWaveForm
 from app.config import RUNS_DIR, DATA_DIR
 from app.logic.sampa_fit import SampaFit
 
-def make_pedestal_data(path, firmware_version = '0x24040800'):
+def make_pedestal_data(path, runs=None, firmware_version = '0x24040800'):
     all_mean_pdf = pd.DataFrame(dtype=float)
     all_rms_pdf = pd.DataFrame(dtype=float)
 
-    files = sorted(path.rglob('*.txt'), key=lambda f: int(f.stem.split("-")[0]))
+    if not runs:
+        files = sorted(
+            path.rglob('*.txt'),
+            key=lambda f: int(f.stem.split('-')[0])
+        )
+        print(f'{files=}')
+    else:
+        files = sorted(
+            (f for f in path.rglob('*.txt')
+             if any(f.name.startswith(f"{run}-") and f.suffix == ".txt" for run in runs)),
+            key=lambda f: int(f.stem.split('-')[0])
+        )
+
+    # files = sorted(path.rglob('*.txt'), key=lambda f: int(f.stem.split("-")[0]))
     print(f'{files=}')
     len_files = len(files)
     for entry in files:
         data = NWaveForm(Path(path,entry),firmware=firmware_version)
-        mean=data.mean
-        print(f'1-{mean=}')
+        # mean=data.mean
+        # print(f'1-{mean=}')
 
         mean_pdf = pd.DataFrame(data.mean)
         rms_pdf = pd.DataFrame(data.rms)
@@ -58,8 +71,11 @@ if __name__ == '__main__':
                 print(path)
                 # path = Path(f'{RUNS_DIR}/{CARD_NUMBER}/{ENC}/{TEST_NAME}')
                 # print(path)
-                all_pdf = make_pedestal_data(path=path)
-                all_pdf[0].to_excel(f'{calculation}/{card_number}-{enc}-{test_name}-mean2.xlsx')
-                all_pdf[1].to_excel(f'{calculation}/{card_number}-{enc}-{test_name}-rms2.xlsx')
+                runs = [1,2,3]
+                all_pdf = make_pedestal_data(path=path, runs=runs)
+                # print(all_pdf[1])
+                print(all_pdf[0])
+                # all_pdf[0].to_excel(f'{calculation}/{card_number}-{enc}-{test_name}-mean2.xlsx')
+                # all_pdf[1].to_excel(f'{calculation}/{card_number}-{enc}-{test_name}-rms2.xlsx')
 
 

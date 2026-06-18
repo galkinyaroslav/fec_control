@@ -8,3 +8,119 @@ Traceback (most recent call last):
   File "/usr/lib/python3.12/asyncio/selector_events.py", line 1276, in sendto
     self._sock.sendto(data, addr)
 PermissionError: [Errno 1] Operation not permitted
+2026-05-09 10:23:15,043 - ERROR - Error closing VISA link: [Errno 104] Connection reset by peer
+2026-05-09 13:17:27,571 - ERROR - Failed to open VX11 connection to 192.168.1.4 on port None
+Traceback (most recent call last):
+  File "/home/yaroslav/PycharmProjects/fec_control/.venv/lib/python3.12/site-packages/pyvisa_py/tcpip.py", line 491, in after_parsing
+    self.interface = Vxi11CoreClient(host_address, port, self.open_timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/yaroslav/PycharmProjects/fec_control/.venv/lib/python3.12/site-packages/pyvisa_py/tcpip.py", line 395, in __init__
+    rpc.TCPClient.__init__(self, host, prog, vers, open_timeout)
+  File "/home/yaroslav/PycharmProjects/fec_control/.venv/lib/python3.12/site-packages/pyvisa_py/protocols/rpc.py", line 823, in __init__
+    pmap = TCPPortMapperClient(host, open_timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/yaroslav/PycharmProjects/fec_control/.venv/lib/python3.12/site-packages/pyvisa_py/protocols/rpc.py", line 803, in __init__
+    RawTCPClient.__init__(self, host, PMAP_PROG, PMAP_VERS, PMAP_PORT, open_timeout)
+  File "/home/yaroslav/PycharmProjects/fec_control/.venv/lib/python3.12/site-packages/pyvisa_py/protocols/rpc.py", line 454, in __init__
+    self.connect(1e-3 * open_timeout)
+  File "/home/yaroslav/PycharmProjects/fec_control/.venv/lib/python3.12/site-packages/pyvisa_py/protocols/rpc.py", line 488, in connect
+    raise RPCError("can't connect to server")
+pyvisa_py.protocols.rpc.RPCError: can't connect to server
+2026-05-09 13:17:45,148 - ERROR - Failed to open VX11 connection to 192.168.1.4 on port None
+Traceback (most recent call last):
+  File "/home/yaroslav/PycharmProjects/fec_control/.venv/lib/python3.12/site-packages/pyvisa_py/tcpip.py", line 491, in after_parsing
+    self.interface = Vxi11CoreClient(host_address, port, self.open_timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/yaroslav/PycharmProjects/fec_control/.venv/lib/python3.12/site-packages/pyvisa_py/tcpip.py", line 395, in __init__
+    rpc.TCPClient.__init__(self, host, prog, vers, open_timeout)
+  File "/home/yaroslav/PycharmProjects/fec_control/.venv/lib/python3.12/site-packages/pyvisa_py/protocols/rpc.py", line 823, in __init__
+    pmap = TCPPortMapperClient(host, open_timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/yaroslav/PycharmProjects/fec_control/.venv/lib/python3.12/site-packages/pyvisa_py/protocols/rpc.py", line 803, in __init__
+    RawTCPClient.__init__(self, host, PMAP_PROG, PMAP_VERS, PMAP_PORT, open_timeout)
+  File "/home/yaroslav/PycharmProjects/fec_control/.venv/lib/python3.12/site-packages/pyvisa_py/protocols/rpc.py", line 454, in __init__
+    self.connect(1e-3 * open_timeout)
+  File "/home/yaroslav/PycharmProjects/fec_control/.venv/lib/python3.12/site-packages/pyvisa_py/protocols/rpc.py", line 488, in connect
+    raise RPCError("can't connect to server")
+pyvisa_py.protocols.rpc.RPCError: can't connect to server
+2026-05-20 19:15:26,391 - ERROR - Error closing VISA link: socket.timeout: The instrument seems to have stopped responding.
+2026-05-21 18:26:57,682 - ERROR - Error closing VISA link: socket.timeout: The instrument seems to have stopped responding.
+2026-05-26 20:36:05,341 - ERROR - Error closing VISA link: socket.timeout: The instrument seems to have stopped responding.
+2026-05-27 19:35:38,058 - ERROR - Error closing VISA link: socket.timeout: The instrument seems to have stopped responding.
+2026-05-28 10:31:31,241 - ERROR - Error closing VISA link: [Errno 104] Connection reset by peer
+2026-05-28 13:19:29,543 - ERROR - Error closing VISA link: socket.timeout: The instrument seems to have stopped responding.
+2026-05-28 13:19:42,330 - ERROR - Failed to open VX11 connection to 192.168.1.2 on port None
+Traceback (most recent call last):
+  File "/home/yaroslav/PycharmProjects/fec_control/.venv/lib/python3.12/site-packages/pyvisa_py/tcpip.py", line 491, in after_parsing
+    self.interface = Vxi11CoreClient(host_address, port, self.open_timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/yaroslav/PycharmProjects/fec_control/.venv/lib/python3.12/site-packages/pyvisa_py/tcpip.py", line 395, in __init__
+    rpc.TCPClient.__init__(self, host, prog, vers, open_timeout)
+  File "/home/yaroslav/PycharmProjects/fec_control/.venv/lib/python3.12/site-packages/pyvisa_py/protocols/rpc.py", line 823, in __init__
+    pmap = TCPPortMapperClient(host, open_timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/yaroslav/PycharmProjects/fec_control/.venv/lib/python3.12/site-packages/pyvisa_py/protocols/rpc.py", line 803, in __init__
+    RawTCPClient.__init__(self, host, PMAP_PROG, PMAP_VERS, PMAP_PORT, open_timeout)
+  File "/home/yaroslav/PycharmProjects/fec_control/.venv/lib/python3.12/site-packages/pyvisa_py/protocols/rpc.py", line 454, in __init__
+    self.connect(1e-3 * open_timeout)
+  File "/home/yaroslav/PycharmProjects/fec_control/.venv/lib/python3.12/site-packages/pyvisa_py/protocols/rpc.py", line 488, in connect
+    raise RPCError("can't connect to server")
+pyvisa_py.protocols.rpc.RPCError: can't connect to server
+2026-05-28 17:48:49,091 - ERROR - Error closing VISA link: socket.timeout: The instrument seems to have stopped responding.
+2026-05-29 20:50:59,360 - ERROR - Error closing VISA link: socket.timeout: The instrument seems to have stopped responding.
+2026-05-30 09:33:40,675 - ERROR - Failed to open VX11 connection to 192.168.1.2 on port None
+Traceback (most recent call last):
+  File "/home/yaroslav/PycharmProjects/fec_control/.venv/lib/python3.12/site-packages/pyvisa_py/tcpip.py", line 491, in after_parsing
+    self.interface = Vxi11CoreClient(host_address, port, self.open_timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/yaroslav/PycharmProjects/fec_control/.venv/lib/python3.12/site-packages/pyvisa_py/tcpip.py", line 395, in __init__
+    rpc.TCPClient.__init__(self, host, prog, vers, open_timeout)
+  File "/home/yaroslav/PycharmProjects/fec_control/.venv/lib/python3.12/site-packages/pyvisa_py/protocols/rpc.py", line 823, in __init__
+    pmap = TCPPortMapperClient(host, open_timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/yaroslav/PycharmProjects/fec_control/.venv/lib/python3.12/site-packages/pyvisa_py/protocols/rpc.py", line 803, in __init__
+    RawTCPClient.__init__(self, host, PMAP_PROG, PMAP_VERS, PMAP_PORT, open_timeout)
+  File "/home/yaroslav/PycharmProjects/fec_control/.venv/lib/python3.12/site-packages/pyvisa_py/protocols/rpc.py", line 454, in __init__
+    self.connect(1e-3 * open_timeout)
+  File "/home/yaroslav/PycharmProjects/fec_control/.venv/lib/python3.12/site-packages/pyvisa_py/protocols/rpc.py", line 488, in connect
+    raise RPCError("can't connect to server")
+pyvisa_py.protocols.rpc.RPCError: can't connect to server
+2026-05-30 09:34:01,760 - ERROR - Failed to open VX11 connection to 192.168.1.2 on port None
+Traceback (most recent call last):
+  File "/home/yaroslav/PycharmProjects/fec_control/.venv/lib/python3.12/site-packages/pyvisa_py/tcpip.py", line 491, in after_parsing
+    self.interface = Vxi11CoreClient(host_address, port, self.open_timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/yaroslav/PycharmProjects/fec_control/.venv/lib/python3.12/site-packages/pyvisa_py/tcpip.py", line 395, in __init__
+    rpc.TCPClient.__init__(self, host, prog, vers, open_timeout)
+  File "/home/yaroslav/PycharmProjects/fec_control/.venv/lib/python3.12/site-packages/pyvisa_py/protocols/rpc.py", line 823, in __init__
+    pmap = TCPPortMapperClient(host, open_timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/yaroslav/PycharmProjects/fec_control/.venv/lib/python3.12/site-packages/pyvisa_py/protocols/rpc.py", line 803, in __init__
+    RawTCPClient.__init__(self, host, PMAP_PROG, PMAP_VERS, PMAP_PORT, open_timeout)
+  File "/home/yaroslav/PycharmProjects/fec_control/.venv/lib/python3.12/site-packages/pyvisa_py/protocols/rpc.py", line 454, in __init__
+    self.connect(1e-3 * open_timeout)
+  File "/home/yaroslav/PycharmProjects/fec_control/.venv/lib/python3.12/site-packages/pyvisa_py/protocols/rpc.py", line 488, in connect
+    raise RPCError("can't connect to server")
+pyvisa_py.protocols.rpc.RPCError: can't connect to server
+2026-05-30 09:34:41,123 - ERROR - Failed to open VX11 connection to 192.168.1.2 on port None
+Traceback (most recent call last):
+  File "/home/yaroslav/PycharmProjects/fec_control/.venv/lib/python3.12/site-packages/pyvisa_py/tcpip.py", line 491, in after_parsing
+    self.interface = Vxi11CoreClient(host_address, port, self.open_timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/yaroslav/PycharmProjects/fec_control/.venv/lib/python3.12/site-packages/pyvisa_py/tcpip.py", line 395, in __init__
+    rpc.TCPClient.__init__(self, host, prog, vers, open_timeout)
+  File "/home/yaroslav/PycharmProjects/fec_control/.venv/lib/python3.12/site-packages/pyvisa_py/protocols/rpc.py", line 823, in __init__
+    pmap = TCPPortMapperClient(host, open_timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/yaroslav/PycharmProjects/fec_control/.venv/lib/python3.12/site-packages/pyvisa_py/protocols/rpc.py", line 803, in __init__
+    RawTCPClient.__init__(self, host, PMAP_PROG, PMAP_VERS, PMAP_PORT, open_timeout)
+  File "/home/yaroslav/PycharmProjects/fec_control/.venv/lib/python3.12/site-packages/pyvisa_py/protocols/rpc.py", line 454, in __init__
+    self.connect(1e-3 * open_timeout)
+  File "/home/yaroslav/PycharmProjects/fec_control/.venv/lib/python3.12/site-packages/pyvisa_py/protocols/rpc.py", line 488, in connect
+    raise RPCError("can't connect to server")
+pyvisa_py.protocols.rpc.RPCError: can't connect to server
+2026-05-30 20:00:04,050 - ERROR - Error closing VISA link: socket.timeout: The instrument seems to have stopped responding.
+2026-06-01 13:35:48,839 - ERROR - Error closing VISA link: [Errno 104] Connection reset by peer
+2026-06-01 19:32:21,557 - ERROR - Error closing VISA link: socket.timeout: The instrument seems to have stopped responding.
+2026-06-02 17:41:19,864 - ERROR - Error closing VISA link: socket.timeout: The instrument seems to have stopped responding.
+2026-06-18 10:32:46,240 - ERROR - Error closing VISA link: socket.timeout: The instrument seems to have stopped responding.

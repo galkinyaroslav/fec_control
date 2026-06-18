@@ -4,20 +4,23 @@ import pyvisa
 
 
 class AFG3152C:
-    def __new__(cls):
+    def __new__(cls,name:str='AFG3052C'):
         instance = super().__new__(cls)
         instance.__rm = pyvisa.ResourceManager()
 
-        instance.__DEVICE_NAME = 'AFG3152C'
+        instance.__DEVICE_NAME = name
+        # if instance.__DEVICE_NAME == 'None':
+        #     return None
+
         temp = cls.find_inst(rm=instance.__rm, device_name=instance.__DEVICE_NAME)
         if temp is None:
             return None
         instance.__inst = temp
         return instance
 
-    def __init__(self):
-        pass
-        # self.__DEVICE_NAME = 'AFG3152C'
+    def __init__(self,name: str = 'AFG3052C'):
+        # pass
+        self.__DEVICE_NAME = name
         # self.__rm = pyvisa.ResourceManager()  # '/usr/lib/x86_64-linux-gnu/libiovisa.so')
         # self.__inst = self.find_inst()
 
